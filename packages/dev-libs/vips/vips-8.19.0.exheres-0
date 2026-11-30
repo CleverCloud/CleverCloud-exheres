@@ -49,9 +49,9 @@ DEPENDENCIES="
     build+run:
         dev-libs/expat
         dev-libs/glib:2[>=2.52]
-        media-libs/libpng:=[>=1.2.9]
+        media-libs/libpng:=[>=1.4.0]
         sys-libs/zlib
-        archive? ( app-arch/libarchive[>=3.0.0] )
+        archive? ( app-arch/libarchive[>=3.2.0] )
         exif? ( media-libs/libexif[>=0.6] )
         fftw? ( sci-libs/fftw )
         fits? ( sci-libs/cfitsio:= )
@@ -95,11 +95,13 @@ MESON_SRC_CONFIGURE_PARAMS=(
     -Danalyze=true
     -Dcplusplus=true
     -Dcpp-docs=false
-    -Ddeprecated=true
+    -Ddeprecated=false
     -Ddocs=false
     -Dexamples=false
+    -Dfuzz=false
     -Dhighway=disabled
     -Djpeg=enabled
+    -Dman=true
     -Dmatio=disabled
     -Dmodules=enabled
     -Dnifti=disabled
@@ -107,10 +109,13 @@ MESON_SRC_CONFIGURE_PARAMS=(
     -Dopenslide=disabled
     -Dpdfium=disabled
     -Dpng=enabled
+    -Dpo=true
     -Dppm=true
+    -Dqoi=true
     -Dquantizr=disabled
     -Dradiance=true
     -Dspng=disabled
+    -Dtools=true
     -Duhdr=disabled
     -Dzlib=enabled
 )
@@ -146,5 +151,9 @@ MESON_SRC_CONFIGURE_OPTION_FEATURES=(
 
 MESON_SRC_CONFIGURE_OPTION_SWITCHES=(
     vapi
+)
+
+MESON_SRC_CONFIGURE_TESTS=(
+    '-Dtests=true -Dtests=false'
 )
 
