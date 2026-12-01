@@ -26,7 +26,7 @@ DEPENDENCIES="
         dev-cpp/abseil[>=20260526.0]
         dev-libs/protobuf:=[>=3.29]
         dev-libs/re2:=
-        net-dns/c-ares[>=1.13.0]
+        net-dns/c-ares[>=1.34.9]
         sys-libs/zlib
         providers:libressl? ( dev-libs/libressl:= )
         providers:openssl? ( dev-libs/openssl:= )
