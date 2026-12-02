@@ -26,7 +26,7 @@ MYOPTIONS=""
 
 DEPENDENCIES="
     build+run:
-        dev-libs/libbson[=1.30.5]
+        dev-libs/libbson[~>1.30.17]
         dev-libs/IntelRDFPMathLib
     run:
         dev-db/pg_cron[postgresql_servers:*(-)?]
