@@ -325,7 +325,7 @@ Percona-Server_src_install() {
         # Remove files pages we explicitly do not want to package
         # https://github.com/percona/percona-server/blob/8.0/build-ps/percona-server.spec#L639
         # TODO: Maybe find a better way
-        edo rm -r "${IMAGE}"/usr/{include,lib}
+        edo rm -rf "${IMAGE}"/usr/{include,lib}
     fi
 
     # Remove empty directories
