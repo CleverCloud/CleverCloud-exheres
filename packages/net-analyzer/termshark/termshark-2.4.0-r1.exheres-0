@@ -1,7 +1,7 @@
 # Copyright 2021 Maxime Sorin <maxime.sorin@clever-cloud.com>
 # Distributed under the terms of the GNU General Public License v2
 
-require github [ user='gcla' tag=v${PV} ] go
+require github [ user='gcla' tag=v${PV} ] go [ package_path="./cmd/${PN}" ]
 
 SUMMARY="A terminal user-interface for tshark, inspired by Wireshark."
 HOMEPAGE="https://termshark.io/"
