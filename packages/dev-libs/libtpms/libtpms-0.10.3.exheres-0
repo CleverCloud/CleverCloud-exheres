@@ -1,0 +1,27 @@
+# Copyright 2026 Arnaud Lefebvre <a.lefebvre@outlook.fr>
+# Distributed under the terms of the GNU General Public License v2
+
+require github [ user=stefanberger tag=v${PV} ]
+require autotools [ supported_autoconf=[ 2.7 ] supported_automake=[ 1.20 ] ]
+
+SUMMARY="Library providing software emulation of a TPM"
+
+LICENCES="BSD-3 TCG"
+SLOT="0"
+PLATFORMS="~amd64"
+MYOPTIONS=""
+
+DEPENDENCIES="
+    build:
+        dev-lang/perl:*
+        virtual/pkg-config
+    build+run:
+        dev-libs/openssl:=
+"
+
+DEFAULT_SRC_CONFIGURE_PARAMS=(
+    --disable-static
+    --with-openssl
+    --without-tpm1
+    --with-tpm2
+)
