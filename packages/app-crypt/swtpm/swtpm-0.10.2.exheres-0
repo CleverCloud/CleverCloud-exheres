@@ -1,0 +1,60 @@
+# Copyright 2026 Arnaud Lefebvre <a.lefebvre@outlook.fr>
+# Distributed under the terms of the GNU General Public License v2
+
+require github [ user=stefanberger tag=v${PV} ]
+require autotools [ supported_autoconf=[ 2.7 ] supported_automake=[ 1.20 ] ]
+
+SUMMARY="Software TPM emulator based on libtpms"
+
+LICENCES="BSD-3"
+SLOT="0"
+PLATFORMS="~amd64"
+MYOPTIONS=""
+
+# sydbox inside docker (CI) returns ENOSYS instead of ENOENT when unlinking a missing file,
+# which swtpm treats as fatal when clearing its volatile state, failing most daemon tests
+RESTRICT="test"
+
+# libtasn1 is checked unconditionally by configure but only linked into
+# swtpm_cert, which needs gnutls and isn't built
+DEPENDENCIES="
+    build:
+        dev-lang/perl:*
+        dev-lang/python:*[>=3]
+        dev-libs/libtasn1
+        virtual/pkg-config
+    build+run:
+        core/json-glib
+        dev-libs/glib:2
+        dev-libs/gmp:=
+        dev-libs/libtpms[>=0.10]
+        dev-libs/openssl:=
+        sys-libs/libseccomp
+"
+
+DEFAULT_SRC_CONFIGURE_PARAMS=(
+    --localstatedir=/var
+    --disable-static
+    --with-openssl
+    --with-seccomp
+    --disable-tests
+    --without-cuse
+    --without-gnutls
+    --without-selinux
+)
+
+src_prepare() {
+    # configure calls pkg-config unprefixed
+    edo sed -i -e "s/\$(pkg-config /\$(${PKG_CONFIG} /g" configure.ac
+
+    autotools_src_prepare
+}
+
+src_install() {
+    default
+
+    # test scripts, installed even with --disable-tests
+    edo rm -r "${IMAGE}"/usr/$(exhost --target)/libexec
+    keepdir /var/lib/swtpm-localca
+}
+
