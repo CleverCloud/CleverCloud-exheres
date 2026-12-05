@@ -67,7 +67,7 @@ if ever at_least 2; then
             providers:fips? (
                 dev-lang/go
                 dev-lang/perl
-                dev-util/cmake
+                sys-devel/cmake
             )
             providers:openssl? ( dev-libs/openssl:= )
     "
