@@ -8,9 +8,12 @@ exparam -v CONNECTOR_NAME connector_name
 myexparam slot
 exparam -v SLOT slot
 
+# defaults to the cargo exlib's own minimum
+myexparam rust_minimum_version=1.38.0
+
 require github [ user=CleverCloud force_git_clone=true tag="v${PV/rc/-rc.}" ]
 require systemd-service [ systemd_files=[ "${FILES}/systemd/${PN}-${SLOT}.service" ] ]
-require cargo [ channel=stable ]
+require cargo [ channel=stable rust_minimum_version="$(exparam rust_minimum_version)" ]
 
 export_exlib_phases src_install
 

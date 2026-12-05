@@ -5,7 +5,10 @@
 myexparam slot
 exparam -v SLOT slot
 
-require sozu-connector [ connector_name="prometheus" slot="${SLOT}" ]
+# defaults to the cargo exlib's own minimum
+myexparam rust_minimum_version=1.38.0
+
+require sozu-connector [ connector_name="prometheus" slot="${SLOT}" rust_minimum_version="$(exparam rust_minimum_version)" ]
 
 SUMMARY="Sōzu prometheus connector"
 DESCRIPTION="Exposes Sōzu metrics in a prometheus format on HTTP."

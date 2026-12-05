@@ -5,4 +5,4 @@
 PLATFORMS="~amd64"
 SLOT="2.3"
 
-require sozu-prometheus-connector [ slot="${SLOT}" ]
+require sozu-prometheus-connector [ slot="${SLOT}" rust_minimum_version=1.95.0 ]
