@@ -4,12 +4,17 @@
 
 PLATFORMS="~amd64"
 
-require sozu
+require sozu [ rust_minimum_version=1.95.0 ]
+
+# Build the AWS-LC vendored by the locked aws-lc-sys and aws-lc-fips-sys rather
+# than a system AWS-LC that OPENSSL_DIR or pkg-config would expose, as upstream's
+# own packaging does (os-build/linux-rpm/sozu.spec, Dockerfile, PKGBUILD).
+export AWS_LC_SYS_USE_SYSTEM=0 AWS_LC_FIPS_SYS_USE_SYSTEM=0
 
 src_test() {
     # The command server and CLI tests bind named sockets under tempfile::tempdir().
     local socket
-    local sockets=( test.sock command.sock rig.sock clamped-client.sock upgrade-snapshot.sock sozu.sock )
+    local sockets=( test.sock command.sock rig.sock clamped-client.sock upgrade-snapshot.sock stuck-client.sock sozu.sock )
     for socket in "${sockets[@]}"; do
         esandbox allow_net "unix:${TEMP%/}/.tmp*/${socket}"
     done

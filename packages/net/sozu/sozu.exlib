@@ -2,12 +2,16 @@
 # Copyright 2022 Florentin Dubois <florentin.dubois@clever-cloud.com>
 # Distributed under the terms of the GNU General Public License v2
 
+# defaults to the cargo exlib's own minimum
+myexparam rust_minimum_version=1.38.0
+
 require alternatives
 require github [ user=sozu-proxy force_git_clone=true tag="${PV/rc/-rc.}" ]
 require systemd-service [ systemd_files=[ "${FILES}/systemd/${PN}-${SLOT}.service" ] ]
 # disable_default_features so the crypto provider group below decides which
-# backend is compiled in, instead of the crate's default crypto-ring.
-require cargo [ crate_path=bin disable_default_features=true ]
+# backend is compiled in, instead of the crate's default one (crypto-ring
+# until 2.3.7, crypto-aws-lc-rs since 2.3.8).
+require cargo [ crate_path=bin disable_default_features=true rust_minimum_version="$(exparam rust_minimum_version)" ]
 
 export_exlib_phases src_install src_test
 
