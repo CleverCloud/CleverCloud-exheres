@@ -21,16 +21,19 @@ DESCRIPTION="GraalVM is a universal virtual machine for running applications wri
 HOMEPAGE="https://www.graalvm.org/"
 LICENCES="GPL-2-with-classpath-exception"
 if ever at_least 25 ; then
-    DOWNLOADS="https://github.com/graalvm/labs-openjdk/releases/download/${JVMCI}/${LABSJDK}-${JVMCI}-linux-amd64.tar.gz"
+    PROJECT_SUFFIX=""
 else
-    DOWNLOADS="https://github.com/graalvm/labs-openjdk-${SLOT}/releases/download/${JVMCI}/${LABSJDK}-${JVMCI}-linux-amd64.tar.gz"
+    PROJECT_SUFFIX="-${SLOT}"
 fi
+DOWNLOAD_BASE_URL="https://github.com/graalvm/labs-openjdk${PROJECT_SUFFIX}/releases/download/${JVMCI}/${LABSJDK}-${JVMCI}-linux-"
+DOWNLOADS="platform:amd64? ( ${DOWNLOAD_BASE_URL}amd64.tar.gz )"
 
 MYOPTIONS="
     alsa
     cups
     headless-awt [[ description = [ Don't install the X backend for AWT, needed by some GUIs ] ]]
     jce [[ description = [ Enable the Java Cryptographic Extension Unlimited Strength Jurisdiction Policy ] ]]
+    ( platform: amd64 )
 "
 DEPENDENCIES="
     build:
