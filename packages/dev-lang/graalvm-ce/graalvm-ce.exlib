@@ -12,7 +12,9 @@ exparam -v JVMCI jvmci
 SCM_REPOSITORY="https://github.com/oracle/graal.git"
 SCM_TAG="vm-${PV}"
 
-require scm-git java-jdk autotools [ supported_autoconf=[ 2.5 ] supported_automake=[ 1.16 ] ] utf8-locale
+require scm-git
+require java-jdk
+require utf8-locale
 
 SUMMARY="Run Programs Faster Anywhere"
 DESCRIPTION="GraalVM is a universal virtual machine for running applications written in JavaScript, Python, Ruby, R, JVM-based languages like Java, Scala, Clojure, Kotlin, and LLVM-based languages such as C and C++"
