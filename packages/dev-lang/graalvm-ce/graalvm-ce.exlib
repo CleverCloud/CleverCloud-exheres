@@ -45,6 +45,7 @@ DEPENDENCIES="
     build+run:
         app-misc/ca-certificates[>=20170717-r1][ca-trust]
         dev-java/java-env
+        dev-libs/libffi:=
     run:
         media-libs/freetype:2
         !headless-awt? (
