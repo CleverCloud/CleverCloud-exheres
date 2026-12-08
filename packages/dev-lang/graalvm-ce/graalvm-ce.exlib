@@ -66,31 +66,12 @@ pkg_setup() {
     exdirectory --allow /opt
 }
 
-src_unpack() {
-    default
-    scm_src_unpack
-}
-
-src_prepare(){
-    echo
-
-    edo sed -e /return/s/gcc/${CC}/ -i substratevm/src/com.oracle.svm.hosted/src/com/oracle/svm/hosted/c/libc/HostedGLibC.java
-    edo sed \
-        -e "s/objdump/$(exhost --tool-prefix)&/" \
-        -e "s/\['\(nm\|readelf\)', /['$(exhost --tool-prefix)\1', /" \
-        -i substratevm/mx.substratevm/mx_substratevm.py
-
-    default
-}
-
-src_compile(){
-    # javac needs a UTF-8 sun.jnu.encoding to write class files with non-ASCII names
-    require_utf8_locale
-
+graavm-ce_mx_build() {
     export JAVA_HOME=${WORKBASE}/${LABSJDK%+*}-${JVMCI}
     export MX_ALT_OUTPUT_ROOT=${WORK}/mxbuild
 
-    local mx_args=( )
+    local mx_args=( -v )
+
     if ever at_least 25 ; then
         # Languages are standalone distributions now, build the same
         # components as the upstream GraalVM Community JDK
@@ -101,13 +82,42 @@ src_compile(){
         export FORCE_BASH_LAUNCHERS=polyglot
     fi
 
-    edo pushd vm
-    esandbox disable_net
+    case "$(exhost --target)" in
+        x86_64-pc-linux-gnu)
+            mx_args+=( --multitarget linux-amd64-glibc )
+        ;;
+    esac
 
-    edo mx -c ${EXJOBS:-1} "${mx_args[@]}" build
+    edo mx -c ${EXJOBS:-1} --primary-suite-path vm "${mx_args[@]}" build "${@}" --alt-cc "${CC}" --alt-cxx "${CXX}" --alt-ar "${AR}"
+}
 
-    esandbox enable_net
-    edo popd
+src_unpack() {
+    default
+    scm_src_unpack
+
+    edo cd "${WORK}"
+    graavm-ce_mx_build --download-only
+    graavm-ce_mx_build --download-only --targets HSDIS
+}
+
+src_prepare(){
+    echo
+
+    edo sed -e /return/s/gcc/${CC}/ -i substratevm/src/com.oracle.svm.hosted/src/com/oracle/svm/hosted/c/libc/HostedGLibC.java
+    edo sed \
+        -e "s/objdump/$(exhost --tool-prefix)&/" \
+        -e "s/\['\(nm\|readelf\)', /['$(exhost --tool-prefix)\1', /" \
+        -e '/extra_native_targets=/s:extra_native_targets=.\+,:extra_native_targets=None,:' \
+        -i substratevm/mx.substratevm/mx_substratevm.py
+
+    default
+}
+
+src_compile(){
+    # javac needs a UTF-8 sun.jnu.encoding to write class files with non-ASCII names
+    require_utf8_locale
+
+    graavm-ce_mx_build
 }
 
 src_install(){
