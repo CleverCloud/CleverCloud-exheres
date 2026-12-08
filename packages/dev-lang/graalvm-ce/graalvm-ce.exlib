@@ -25,7 +25,7 @@ else
 fi
 
 MYOPTIONS="
-    alsa 
+    alsa
     cups
     headless-awt [[ description = [ Don't install the X backend for AWT, needed by some GUIs ] ]]
     jce [[ description = [ Enable the Java Cryptographic Extension Unlimited Strength Jurisdiction Policy ] ]]
@@ -66,7 +66,7 @@ src_unpack() {
 }
 
 src_prepare(){
-    echo 
+    echo
 
     edo sed -e /return/s/gcc/${CC}/ -i substratevm/src/com.oracle.svm.hosted/src/com/oracle/svm/hosted/c/libc/HostedGLibC.java
     edo sed \
@@ -126,7 +126,7 @@ src_install(){
 
     option alsa || edo rm -vf lib/libjsound.* lib/*/libjsoundalsa.*
 
-    option headless-awt && edo rm -vf lib/lib*{[jx]awt,splashscreen}* 
+    option headless-awt && edo rm -vf lib/lib*{[jx]awt,splashscreen}*
 
     if option jce ; then
         edo sed \
