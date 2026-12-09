@@ -6,3 +6,6 @@ require kubernetes
 SUMMARY="Kubernetes - the API server validates and configures data for the api objects"
 PLATFORMS="~amd64"
 
+KUBERNETES_SRC_PREPARE_PATCHES=(
+    "${FILES}"/kube-apiserver-jsonpath-concurrent-findresults.patch
+)

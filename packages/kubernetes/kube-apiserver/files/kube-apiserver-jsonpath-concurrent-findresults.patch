@@ -1,0 +1,62 @@
+Upstream: yes, fixed in 1.35.12, 1.36.8 and 1.37.4 (no fix for 1.34 and older)
+Source: https://github.com/kubernetes/kubernetes/pull/144792
+Reason: CVE-2026-124275, kube-apiserver RCE/DoS through CRD printer
+        columns using the JSONPath range keyword
+
+From e66cc9092a00d57e556800704df632dd7320c605 Mon Sep 17 00:00:00 2001
+From: Micah Hausler <mhausler@amazon.com>
+Date: Mon, 7 Dec 2026 01:44:41 +0000
+Subject: [PATCH] client-go/util/jsonpath: make FindResults safe for concurrent
+ use
+
+FindResults evaluates against a per-call copy of the receiver and
+passes the node list explicitly, so a parsed *JSONPath is no longer
+mutated during evaluation and can be evaluated from multiple
+goroutines. No behavior change; public API unchanged.
+---
+ .../src/k8s.io/client-go/util/jsonpath/jsonpath.go | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/staging/src/k8s.io/client-go/util/jsonpath/jsonpath.go b/staging/src/k8s.io/client-go/util/jsonpath/jsonpath.go
+index 86a3d6dde..efcaac8d1 100644
+--- a/staging/src/k8s.io/client-go/util/jsonpath/jsonpath.go
++++ b/staging/src/k8s.io/client-go/util/jsonpath/jsonpath.go
+@@ -83,8 +83,14 @@ func (j *JSONPath) FindResults(data interface{}) ([][]reflect.Value, error) {
+ 		return nil, fmt.Errorf("%s is an incomplete jsonpath template", j.name)
+ 	}
+ 
++	// Evaluate on a per-call copy and thread nodes explicitly; a parsed
++	// template may be shared across goroutines.
++	eval := *j
++	return eval.findResults(data, j.parser.Root.Nodes)
++}
++
++func (j *JSONPath) findResults(data interface{}, nodes []Node) ([][]reflect.Value, error) {
+ 	cur := []reflect.Value{reflect.ValueOf(data)}
+-	nodes := j.parser.Root.Nodes
+ 	fullResult := [][]reflect.Value{}
+ 	for i := 0; i < len(nodes); i++ {
+ 		node := nodes[i]
+@@ -105,8 +111,7 @@ func (j *JSONPath) FindResults(data interface{}) ([][]reflect.Value, error) {
+ 			j.inRange++
+ 			if len(results) > 0 {
+ 				for _, value := range results {
+-					j.parser.Root.Nodes = nodes[i+1:]
+-					nextResults, err := j.FindResults(value.Interface())
++					nextResults, err := j.findResults(value.Interface(), nodes[i+1:])
+ 					if err != nil {
+ 						return nil, err
+ 					}
+@@ -115,8 +120,7 @@ func (j *JSONPath) FindResults(data interface{}) ([][]reflect.Value, error) {
+ 			} else {
+ 				// If the range has no results, we still need to process the nodes within the range
+ 				// so the position will advance to the end node
+-				j.parser.Root.Nodes = nodes[i+1:]
+-				_, err := j.FindResults(nil)
++				_, err := j.findResults(nil, nodes[i+1:])
+ 				if err != nil {
+ 					return nil, err
+ 				}
+-- 
+2.51.2
+
