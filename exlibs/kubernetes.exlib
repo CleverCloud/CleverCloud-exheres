@@ -9,7 +9,7 @@ SCM_CHECKOUT_TO="$(exparam project)"
 require alternatives
 require github [ user="$(exparam user)" project="$(exparam project)" tag="v${PV}" ] go [ go_minimum_version=1.23 ]
 
-export_exlib_phases src_install
+export_exlib_phases src_prepare src_install
 
 LICENCES="Apache-2.0"
 SLOT=$(ever range 1-2)
@@ -26,6 +26,18 @@ GO_SRC_COMPILE_LDFLAGS=(
 )
 
 WORK="${WORKBASE}/$(exparam project)-${PV}/cmd/${PN}"
+
+# KUBERNETES_SRC_PREPARE_PATCHES: patches applied from the source root,
+# while WORK is cmd/${PN}
+kubernetes_src_prepare() {
+    if [[ ${#KUBERNETES_SRC_PREPARE_PATCHES[@]} -gt 0 ]]; then
+        edo pushd "${WORK%/cmd/${PN}}"
+        expatch -p1 "${KUBERNETES_SRC_PREPARE_PATCHES[@]}"
+        edo popd
+    fi
+
+    default
+}
 
 kubernetes_src_install() {
     dobin "${PN}"
