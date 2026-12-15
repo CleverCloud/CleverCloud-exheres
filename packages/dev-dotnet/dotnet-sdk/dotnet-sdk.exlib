@@ -8,7 +8,7 @@ myexparam dotnet_tarball="${WORK}/artifacts/assets/Release/${PNV}-exherbo-x64.ta
 # Pass dotnet_runtime when a slot breaks that rule (9.0 is one patch behind, pre-releases).
 myexparam dotnet_runtime="$(ever range 1-2).$(( $(ever range 3) - 100 ))"
 myexparam dotnet_official_build_id=
-myexparam llvm_slots=[ 22 21 20 19 18 17 16 15 ]
+myexparam llvm_slots=[ 23 22 21 20 19 18 17 16 ]
 
 exparam -v DOTNET_PROJECT dotnet_project
 exparam -v DOTNET_TAG dotnet_tag
