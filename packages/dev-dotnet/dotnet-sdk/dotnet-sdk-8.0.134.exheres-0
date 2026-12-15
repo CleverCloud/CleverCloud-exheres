@@ -4,8 +4,7 @@
 SLOT="$(ever range 1-2)"
 PLATFORMS="~amd64"
 
-require dotnet-sdk [ dotnet_tarball="${WORK}/artifacts/x64/Release/${PNV}-exherbo-x64.tar.gz" \
-    llvm_slots=[ 22 21 15 ] ]
+require dotnet-sdk [ dotnet_tarball="${WORK}/artifacts/x64/Release/${PNV}-exherbo-x64.tar.gz" ]
 
 DEFAULT_SRC_PREPARE_PATCHES=(
     "${FILES}/${SLOT}/0001-clang-banned-by-distribution.patch"
