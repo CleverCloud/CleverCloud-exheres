@@ -9,5 +9,11 @@ DEPENDENCIES="
         kubernetes/kubeadm:${SLOT}
         kubernetes/kubectl:${SLOT}
         kubernetes/kubectl-convert:${SLOT}
-        kubernetes/kubemark:${SLOT}
 "
+
+# kubemark was removed from the kubernetes repository in 1.38
+if ! ever at_least 1.38; then
+    DEPENDENCIES+="
+        kubernetes/kubemark:${SLOT}
+    "
+fi
