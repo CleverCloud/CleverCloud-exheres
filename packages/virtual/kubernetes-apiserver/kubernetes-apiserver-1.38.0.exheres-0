@@ -1,0 +1,7 @@
+# Copyright 2022 Florentin Dubois <florentin.dubois@clever-cloud.com>
+# Distributed under the terms of the GNU General Public License v2
+
+# konnectivity-server has no 0.38 release yet
+require kubernetes-apiserver [ konnectivity_slot=0.37 ]
+
+PLATFORMS="amd64"
