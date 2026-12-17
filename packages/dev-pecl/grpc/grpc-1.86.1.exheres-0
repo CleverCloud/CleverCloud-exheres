@@ -5,7 +5,7 @@ require php-pecl [ module=module php_abis=[ 7.0 7.1 7.2 7.3 7.4 8.0 8.1 8.2 8.3 
 
 SUMMARY="A high performance, open source, general RPC framework that puts mobile and HTTP/2 first"
 PLATFORMS="~amd64"
-LICENCES="BSD-3"
+LICENCES="Apache-2.0"
 SLOT="0"
 
 MYOPTIONS=""
