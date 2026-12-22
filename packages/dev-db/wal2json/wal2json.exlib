@@ -1,0 +1,19 @@
+# Copyright 2026 Yohann Vinez <yohann.vinez@clever.cloud>
+# Distributed under the terms of the GNU General Public License v2
+
+myexparam min_version=
+myexparam max_version=
+
+MY_PV="${PN}_${PV//./_}"
+
+require github [ user="eulerto" tag="${MY_PV}" ]
+require postgresql [ min_version="$(exparam min_version)" max_version="$(exparam max_version)" work="${PN}-${MY_PV}" ]
+
+SUMMARY="JSON output plugin for PostgreSQL logical decoding"
+
+LICENCES="BSD-3"
+SLOT="0"
+MYOPTIONS=""
+
+DEPENDENCIES=""
+

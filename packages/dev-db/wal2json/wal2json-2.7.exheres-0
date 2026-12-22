@@ -1,0 +1,7 @@
+# Copyright 2026 Yohann Vinez <yohann.vinez@clever.cloud>
+# Distributed under the terms of the GNU General Public License v2
+
+require wal2json
+
+PLATFORMS="~amd64"
+
