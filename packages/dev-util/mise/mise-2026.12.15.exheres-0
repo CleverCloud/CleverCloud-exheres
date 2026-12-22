@@ -12,7 +12,7 @@ SLOT="0"
 PLATFORMS="~amd64 ~armv8"
 MYOPTIONS="providers: ( libressl openssl ) [[ number-selected = exactly-one ]]"
 
-# function of openssl-sys 0.9.118, which is what is specified by the Cargo.lock of mise-2026.12.14.
+# function of openssl-sys 0.9.118, which is what is specified by the Cargo.lock of mise-2026.12.15.
 # See: https://github.com/sfackler/rust-openssl/blob/openssl-sys-v0.9.118/openssl-sys/build/main.rs#L469
 DEPENDENCIES="
     build:
@@ -35,6 +35,12 @@ CARGO_SRC_TEST_PARAMS=(
     --skip system_install::tests::archive_boundary
     # only use plugin directories owned by root, which the build directory isn't
     --skip plugins::system_plugins::tests
+    # the Nix store refuses parent directories it doesn't trust, like the build directory
+    --skip backend::nix_backend::flake::run::tests
+    --skip backend::nix_backend::install::tests::standalone_retirement
+    --skip backend::nix_backend::roots
+    --skip packages::nix::tests
+    --skip cli::flake_args::tests::build_hook_command_skips_excluded_wrapper_dir
 )
 
 src_prepare() {
