@@ -3,11 +3,12 @@
 
 myexparam user="kubernetes"
 myexparam project="kubernetes"
+myexparam go_minimum_version=1.23
 
 SCM_CHECKOUT_TO="$(exparam project)"
 
 require alternatives
-require github [ user="$(exparam user)" project="$(exparam project)" tag="v${PV}" ] go [ go_minimum_version=1.23 ]
+require github [ user="$(exparam user)" project="$(exparam project)" tag="v${PV}" ] go [ go_minimum_version="$(exparam go_minimum_version)" ]
 
 export_exlib_phases src_prepare src_install
 
