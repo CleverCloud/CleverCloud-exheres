@@ -1,7 +1,7 @@
 # Copyright 2016 Marc-Antoine Perennou
 # Distributed under the terms of the GNU General Public License v2
 
-myexparam php_abis=[ 7.2 7.3 7.4 8.0 8.1 ]
+myexparam php_abis=[ 8.3 ]
 
 require php-slotted-module [ php_abis=[ $(exparam php_abis[@]) ] ]
 

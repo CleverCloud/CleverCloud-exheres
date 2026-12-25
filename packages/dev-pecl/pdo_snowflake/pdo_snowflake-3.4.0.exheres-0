@@ -1,7 +1,7 @@
 # Copyright 2025 Tristan Charbonneau <tristan.charbonneau@clever-cloud.com>
 # Distributed under the terms of the GNU General Public License v2
 
-require php-pecl [ module=module pn="pdo_snowflake" php_abis=[ 8.0 8.1 8.2 8.3 8.4 ] ]
+require php-pecl [ module=module pn="pdo_snowflake" php_abis=[ 8.3 8.4 ] ]
 
 SUMMARY="PHP bindings for snowflake"
 PLATFORMS="~amd64"
