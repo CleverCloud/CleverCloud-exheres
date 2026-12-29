@@ -12,7 +12,7 @@ SLOT="0"
 PLATFORMS="~amd64 ~armv8"
 MYOPTIONS="providers: ( libressl openssl ) [[ number-selected = exactly-one ]]"
 
-# function of openssl-sys 0.9.118, which is what is specified by the Cargo.lock of mise-2026.12.19.
+# function of openssl-sys 0.9.118, which is what is specified by the Cargo.lock of mise-2026.12.21.
 # See: https://github.com/sfackler/rust-openssl/blob/openssl-sys-v0.9.118/openssl-sys/build/main.rs#L469
 DEPENDENCIES="
     build:
@@ -41,6 +41,9 @@ CARGO_SRC_TEST_PARAMS=(
     --skip backend::nix_backend::roots
     --skip packages::nix::tests
     --skip cli::flake_args::tests::build_hook_command_skips_excluded_wrapper_dir
+    # expect file timestamps finer than the kernel's clock tick
+    --skip prepared::tests::what_changed_during_the_preparation_is_never_current
+    --skip slots::tests::a_slot_whose_record_was_replaced_counts_as_filled_then
 )
 
 src_prepare() {
