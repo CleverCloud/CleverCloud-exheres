@@ -1,7 +1,6 @@
 # Copyright 2020 Maxime Sorin <maxime.sorin@clever-cloud.com>
 # Distributed under the terms of the GNU General Public License v2
 
-require postgresql [ work="pgpool-II-${PV}" multibuild=false ]
 require systemd-service [ systemd_files=[ ${FILES}/systemd/${PN}.service ] ]
 
 DOWNLOADS="https://www.pgpool.net/source/pgpool-II-${PV}.tar.gz -> ${PNV}.tar.gz"
@@ -31,7 +30,17 @@ DEPENDENCIES="
         user/postgres
 "
 
-prepare_one_multibuild() {
+WORK="${WORKBASE}/pgpool-II-${PV}"
+
+pkg_pretend() {
+    if has_version "${CATEGORY}/${PN}[<4.8.0-r1]" ; then
+        ewarn "${PN} no longer depends on a PostgreSQL server."
+        ewarn "If you need one on this machine, add it to world before purging unused packages:"
+        ewarn "    cave update-world dev-db/postgresql"
+    fi
+}
+
+src_prepare() {
     default
 
     edo sed -e "s:/var/run:/run:g" -i src/sample/pgpool.conf.sample
@@ -47,7 +56,7 @@ DEFAULT_SRC_CONFIGURE_OPTION_WITHS=(
     'ssl openssl'
 )
 
-install_one_multibuild() {
+src_install() {
     default
 
     install_systemd_files
