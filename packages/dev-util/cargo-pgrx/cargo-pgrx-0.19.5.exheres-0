@@ -1,0 +1,23 @@
+# Copyright 2026 Aurélien Hébert <aurelien.hebert@clever-cloud.com>
+# Distributed under the terms of the GNU General Public License v2
+
+require cargo [ rust_minimum_version=1.96.0 ]
+
+SUMMARY="Cargo subcommand to build PostgreSQL extensions written with pgrx"
+HOMEPAGE="https://github.com/pgcentralfoundation/pgrx"
+
+LICENCES="MIT"
+SLOT="0"
+PLATFORMS="~amd64"
+MYOPTIONS=""
+
+DEPENDENCIES="
+    build:
+        virtual/pkg-config
+    build+run:
+        dev-libs/openssl:=
+"
+
+# Tests want to download and build PostgreSQL
+RESTRICT="test"
+
