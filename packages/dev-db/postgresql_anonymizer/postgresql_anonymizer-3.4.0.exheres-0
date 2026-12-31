@@ -1,0 +1,62 @@
+# Copyright 2023 Maxime Sorin <maxime.sorin@clever-cloud.com>
+# Copyright 2026 Aurélien Hébert <aurelien.hebert@clever-cloud.com>
+# Distributed under the terms of the GNU General Public License v2
+
+require cargo [ rust_minimum_version=1.96.0 ]
+require gitlab [ user=dalibo new_download_scheme=true ]
+require postgresql
+
+SUMMARY="postgresql_anonymizer is an extension to mask or replace personally identifiable information (PII) or commercially sensitive data from a PostgreSQL database"
+PLATFORMS="~amd64"
+LICENCES="PostgreSQL"
+SLOT="0"
+
+MYOPTIONS=""
+# cargo-pgrx has to match the pgrx version from Cargo.lock
+DEPENDENCIES+="
+    build:
+        dev-lang/clang:*
+        dev-util/cargo-pgrx[=0.19.5]
+"
+
+unpack_one_multibuild() {
+    default
+
+    # Vendor once: every slot finds ${WORKBASE}/.cargo/config.toml
+    if [[ ! -d ${WORKBASE}/ecargo-vendor ]]; then
+        edo pushd "${PNV}"
+        ecargo_fetch
+        edo popd
+    fi
+}
+
+src_configure() {
+    ecargo_config
+    easy-multibuild_src_configure
+}
+
+compile_one_multibuild() {
+    # Replaces the config.toml written by cargo pgrx init
+    export PGRX_PG_CONFIG_PATH="${PG_CONFIG}"
+
+    ecargo pgrx package \
+        --cargo=--frozen \
+        --out-dir "${PWD}"/out \
+        --pg-config "${PG_CONFIG}" \
+        --target "$(rust_target_arch_name)"
+}
+
+# The upstream test target needs a running server and network access
+test_one_multibuild() {
+    :
+}
+
+install_one_multibuild() {
+    edo cp -r out/* "${IMAGE}"/
+
+    insinto "$("${PG_CONFIG}" --sharedir)"/extension/anon
+    doins data/*.csv data/en_US/fake/*.csv
+
+    emagicdocs
+}
+
