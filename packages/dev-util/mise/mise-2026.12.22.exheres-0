@@ -12,8 +12,8 @@ SLOT="0"
 PLATFORMS="~amd64 ~armv8"
 MYOPTIONS="providers: ( libressl openssl ) [[ number-selected = exactly-one ]]"
 
-# function of openssl-sys 0.9.118, which is what is specified by the Cargo.lock of mise-2026.12.21.
-# See: https://github.com/sfackler/rust-openssl/blob/openssl-sys-v0.9.118/openssl-sys/build/main.rs#L469
+# function of openssl-sys 0.9.119, which is what is specified by the Cargo.lock of mise-2026.12.22.
+# See: https://github.com/sfackler/rust-openssl/blob/openssl-sys-v0.9.119/openssl-sys/build/main.rs#L469
 DEPENDENCIES="
     build:
         sys-devel/cmake [[ note = [ libz-ng-sys builds a bundled zlib-ng ] ]]
