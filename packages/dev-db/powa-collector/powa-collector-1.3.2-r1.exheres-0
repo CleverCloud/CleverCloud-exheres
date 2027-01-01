@@ -14,6 +14,9 @@ DEPENDENCIES="
         dev-python/psycopg2[python_abis:*(-)?]
 "
 
+# Upstream has no test suite, and setuptools >= 72.1 removed the setup.py test command
+RESTRICT="test"
+
 setup-py_src_install() {
     setup-py_run_phase
 
